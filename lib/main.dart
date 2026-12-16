@@ -4,10 +4,12 @@ import 'package:provider/provider.dart';
 
 import 'providers/authors_provider.dart';
 import 'providers/books_provider.dart';
+import 'providers/chat_provider.dart';
 import 'screens/author_detail_screen.dart';
 import 'screens/author_form_screen.dart';
 import 'screens/book_detail_screen.dart';
 import 'screens/book_form_screen.dart';
+import 'screens/chat_screen.dart';
 import 'screens/home_screen.dart';
 import 'theme/app_colors.dart';
 
@@ -28,6 +30,7 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => BooksProvider()..loadBooks()),
         ChangeNotifierProvider(create: (_) => AuthorsProvider()..loadAuthors()),
+        ChangeNotifierProvider(create: (_) => ChatProvider()),
       ],
       // GetMaterialApp = MaterialApp de GetX. Añade las rutas con nombre (routing)
       child: GetMaterialApp(
@@ -49,6 +52,7 @@ class MyApp extends StatelessWidget {
           GetPage(name: '/authors/new', page: () => const AuthorFormScreen()),
           GetPage(name: '/authors/:id/edit', page: () => const AuthorFormScreen()),
           GetPage(name: '/authors/:id', page: () => const AuthorDetailScreen()),
+          GetPage(name: '/chat', page: () => const ChatScreen()),
         ],
       ),
     );
